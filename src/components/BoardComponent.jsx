@@ -14,19 +14,15 @@ const WINNING_LINES = [
   [2, 4, 6]
 ];
 
-export default function BoardComponent({ xIsNext, squares, onPlay }) {
+export default function BoardComponent({ squares, onPlay }) {
   function handleClick(i) {
     if (squares[i] || calculateWinner(squares)) {
       return;
     }
 
     const nextSquares = squares.slice();
-
-    if (xIsNext) {
-      nextSquares[i] = "X";
-    } else {
-      nextSquares[i] = "O";
-    }
+    // Randomly assign X or O on each click for unpredictable gameplay
+    nextSquares[i] = Math.random() < 0.5 ? "X" : "O";
 
     onPlay(nextSquares);
   }
@@ -49,7 +45,7 @@ export default function BoardComponent({ xIsNext, squares, onPlay }) {
   if (winner) {
     status = "Winner: " + winner;
   } else {
-    status = "Next player: " + (xIsNext ? "X" : "O");
+    status = "Next mark: random";
   }
 
   const isWinningSquare = (index) =>

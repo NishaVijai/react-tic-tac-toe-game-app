@@ -4,7 +4,6 @@ import BoardComponent from "./BoardComponent";
 export default function GameComponent() {
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
-  const xIsNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove];
 
   function handlePlay(nextSquares) {
@@ -15,6 +14,7 @@ export default function GameComponent() {
 
   function jumpTo(nextMove) {
     setCurrentMove(nextMove);
+    setHistory(history.slice(0, nextMove + 1));
   }
 
   const moves = history.map((squares, move) => {
@@ -35,7 +35,6 @@ export default function GameComponent() {
     <section className="game">
       <section className="game-board">
         <BoardComponent
-          xIsNext={xIsNext}
           squares={currentSquares}
           onPlay={handlePlay}
         />
