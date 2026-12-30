@@ -5,4 +5,5 @@ Created with CodeSandbox
 - https://tic-tac-toe-game-app-react.netlify.app/
 
 ## Screenshot
-![React-Tic-Tac-Toe-Game-App](https://github.com/NishaVijai/react-tic-tac-toe-game-app/assets/26595961/857da5b2-bb07-4121-beab-b69ab81c3183)
+<img width="3840" height="1960" alt="React Tic-Tac-Toe Game App" src="https://github.com/user-attachments/assets/abfa2faa-6516-413f-8db3-156e15dda38d" />
+
