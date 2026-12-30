@@ -123,6 +123,28 @@ ul {
   background: var(--square-active);
 }
 
+.square:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.square:disabled:hover {
+  background: var(--square-bg);
+  border-color: var(--border-color);
+}
+
+.square.winner {
+  background: var(--winner-color);
+  border-color: var(--winner-color);
+  color: var(--bg-color);
+  pointer-events: none;
+}
+
+.status.winner {
+  color: var(--winner-color);
+  font-weight: 700;
+}
+
 .status {
   margin: 1rem 0;
   font-size: clamp(1rem, 3vw, 1.25rem);

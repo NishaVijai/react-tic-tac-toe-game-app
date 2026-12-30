@@ -1,3 +1,7 @@
-export default function StatusComponent({ status }) {
-  return <section className="status">{status}</section>;
+export default function StatusComponent({ status, winner }) {
+  return (
+    <section className={`status${winner ? " winner" : ""}`}>
+      {status}
+    </section>
+  );
 }
